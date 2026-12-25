@@ -1,0 +1,63 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.CHInatsuShita/oecd-tax-carf-crs-validator",
+  "title": "OECD CARF, CRS, FATCA, CbCR & DAC7 Tax XML Validator MCP",
+  "description": "Validate OECD CARF/DAC8, CRS, FATCA, CbCR & DAC7 XML with XSD, business rules, XXE & PII masking.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/chinatsushita/oecd-tax-carf-crs-validator",
+  "repository": {
+    "url": "https://github.com/CHInatsuShita/apify-compliance-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/oecd-tax-carf-crs-validator"
+  },
+  "icons": [
+    {
+      "src": "https://api.apify.com/v2/key-value-stores/x3spOWDnixi1GRcyl/records/icon.jpg",
+      "mimeType": "image/jpeg",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://chinatsushita--oecd-tax-carf-crs-validator.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token Bearer header (includes $5/month free Apify tier at https://console.apify.com/settings/integrations)",
+          "value": "Bearer {apify_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_token": {
+              "description": "Your Apify API token (apify_api_...)",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "apify_api_xxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=chinatsushita/oecd-tax-carf-crs-validator"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "apifyActor": "chinatsushita/oecd-tax-carf-crs-validator",
+      "apifyActorVersion": "0.1.1",
+      "pricingModel": "PAY_PER_EVENT",
+      "freeTierCreditsUsd": 5,
+      "tools": [
+        "validate_tax_xml",
+        "audit_carf_crs_business_rules",
+        "mask_tax_xml_pii",
+        "detect_tax_schema_and_summarize"
+      ]
+    }
+  }
+}

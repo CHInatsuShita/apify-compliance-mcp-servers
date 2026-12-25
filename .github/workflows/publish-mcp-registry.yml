@@ -13,7 +13,7 @@ on:
 
 jobs:
   publish:
-    name: Validate & Publish 3 Compliance MCP Servers (OIDC)
+    name: Validate & Publish Compliance MCP Servers (OIDC)
     runs-on: ubuntu-latest
     permissions:
       id-token: write # Required for GitHub Actions OIDC namespace proof (io.github.CHInatsuShita/*)
@@ -50,13 +50,17 @@ jobs:
           rm -f "$archive" "$archive.sigstore.json"
           ./mcp-publisher --version
 
-      - name: Validate all 3 server.json manifests
+      - name: Validate all server.json manifests
         run: |
           set -euo pipefail
-          for manifest in \
-            servers/pdf-signature-tamper-verifier/server.json \
-            servers/vex-sbom-cra-triage/server.json \
-            servers/iso8583-emv-pci-decoder/server.json; do
+          shopt -s nullglob
+          manifests=(servers/*/server.json)
+          if [ "${#manifests[@]}" -eq 0 ]; then
+            echo "ERROR: No servers/*/server.json manifests found"
+            exit 1
+          fi
+          echo "Discovered ${#manifests[@]} server.json manifests"
+          for manifest in "${manifests[@]}"; do
             echo "==> Validating $manifest"
             ./mcp-publisher validate "$manifest"
           done
@@ -64,20 +68,19 @@ jobs:
       - name: Authenticate to Official MCP Registry via GitHub OIDC
         run: ./mcp-publisher login github-oidc
 
-      - name: Publish all 3 MCP servers to Official MCP Registry
+      - name: Publish all MCP servers to Official MCP Registry
         env:
           SKIP_EXISTING: ${{ github.event_name != 'workflow_dispatch' || inputs.skip_existing }}
         run: |
           set -euo pipefail
+          shopt -s nullglob
+          manifests=(servers/*/server.json)
           EXTRA_ARGS=()
           if [ "$SKIP_EXISTING" = "true" ]; then
             EXTRA_ARGS+=(--skip-existing)
           fi
 
-          for manifest in \
-            servers/pdf-signature-tamper-verifier/server.json \
-            servers/vex-sbom-cra-triage/server.json \
-            servers/iso8583-emv-pci-decoder/server.json; do
+          for manifest in "${manifests[@]}"; do
             echo "==> Publishing $manifest"
             ./mcp-publisher publish "${EXTRA_ARGS[@]}" "$manifest"
           done
@@ -85,10 +88,10 @@ jobs:
       - name: Verify live entries in Official MCP Registry API
         run: |
           set -euo pipefail
-          for name in \
-            "io.github.CHInatsuShita/pdf-signature-tamper-verifier" \
-            "io.github.CHInatsuShita/vex-sbom-cra-triage" \
-            "io.github.CHInatsuShita/iso8583-emv-pci-decoder"; do
+          shopt -s nullglob
+          manifests=(servers/*/server.json)
+          for manifest in "${manifests[@]}"; do
+            name="$(jq -r '.name' "$manifest")"
             encoded="$(python3 -c 'import urllib.parse, sys; print(urllib.parse.quote(sys.argv[1], safe=""))' "$name")"
             echo "==> Checking $name"
             curl --fail --silent --show-error \

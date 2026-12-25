@@ -4,25 +4,27 @@
 [![Transport: Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-0A7EA4)](https://modelcontextprotocol.io/)
 [![Hosted on Apify](https://img.shields.io/badge/Hosted%20on-Apify%20Standby-00C853)](https://apify.com/chinatsushita)
 
-**Three production-grade, deterministic Remote Model Context Protocol (MCP) servers** for **cryptographic PDF forensics**, **SBOM + VEX exploitability triage (EU CRA)**, and **ISO 8583 / EMV Field 55 card payment decoding with PCI-DSS masking** — exposing **12 typed MCP tools** over stateless **Streamable HTTP (`/mcp`)** on **Apify Single-Tenant Standby**.
+**Five production-grade, deterministic Remote Model Context Protocol (MCP) servers** for **cryptographic PDF forensics**, **SBOM + VEX exploitability triage (EU CRA)**, **ISO 8583 / EMV Field 55 card payment decoding with PCI-DSS masking**, **OECD CARF / CRS / FATCA / CbCR / DAC7 tax XML validation**, and **HL7 C-CDA R2.1 clinical parsing, ONC USCDI v3/v4 auditing & HIPAA Safe Harbor 18-identifier de-identification** — exposing **20 typed MCP tools** over stateless **Streamable HTTP (`/mcp`)** on **Apify Single-Tenant Standby**.
 
 - **Zero local installs & zero browser bloat:** Pure-Python deterministic engines in `256 MB` isolated single-tenant containers.
-- **Zero data retention & zero web scraping:** All PDFs, SBOMs, VEX files, and payment frames are processed strictly in memory and discarded on exit.
+- **Zero data retention & zero web scraping:** All PDFs, SBOMs, VEX files, payment frames, tax XMLs, and clinical C-CDA XMLs are processed strictly in memory and discarded on exit.
 - **Predictable Pay-Per-Event (PPE) billing:** Every Apify account includes **$5/month in free platform credits** (no credit card required), **$0 idle server cost**, **$0 failed-input / demo charges**, and automatic **Silver (-10%)** / **Gold+ (-25%)** discounts.
 - **Connect with Bearer Token OR Zero-Token OAuth:** Connect directly to each Standby `/mcp` endpoint with an Apify token, or connect with browser OAuth via `https://mcp.apify.com`.
 
 ---
 
-## Live Remote MCP Servers (3 Servers · 12 Typed Tools)
+## Live Remote MCP Servers (5 Servers · 20 Typed Tools)
 
 | MCP Server | Official Registry ID | Direct Standby Endpoint (`/mcp`) | Apify OAuth Gateway | Apify Store & Primary PPE Price |
 | :--- | :--- | :--- | :--- | :--- |
 | [**PDF Signature, Tamper & PDF/A Auditor**](./servers/pdf-signature-tamper-verifier/README.md) | `io.github.CHInatsuShita/pdf-signature-tamper-verifier` | `https://chinatsushita--pdf-signature-tamper-verifier.apify.actor/mcp` | `https://mcp.apify.com/?actors=chinatsushita/pdf-signature-tamper-verifier` | [Store](https://apify.com/chinatsushita/pdf-signature-tamper-verifier) · **$0.015** / PDF (`4` tools) |
 | [**OpenVEX / CycloneDX / CSAF VEX Triage & EU CRA Gate**](./servers/vex-sbom-cra-triage/README.md) | `io.github.CHInatsuShita/vex-sbom-cra-triage` | `https://chinatsushita--vex-sbom-cra-triage.apify.actor/mcp` | `https://mcp.apify.com/?actors=chinatsushita/vex-sbom-cra-triage` | [Store](https://apify.com/chinatsushita/vex-sbom-cra-triage) · **$0.025** / SBOM (`4` tools) |
 | [**ISO 8583 & EMV Field 55 Decoder + PCI-DSS Masking**](./servers/iso8583-emv-pci-decoder/README.md) | `io.github.CHInatsuShita/iso8583-emv-pci-decoder` | `https://chinatsushita--iso8583-emv-pci-decoder.apify.actor/mcp` | `https://mcp.apify.com/?actors=chinatsushita/iso8583-emv-pci-decoder` | [Store](https://apify.com/chinatsushita/iso8583-emv-pci-decoder) · **$0.008** / frame (`4` tools) |
+| [**OECD CARF, CRS, FATCA, CbCR & DAC7 Tax XML Validator**](./servers/oecd-tax-carf-crs-validator/README.md) | `io.github.CHInatsuShita/oecd-tax-carf-crs-validator` | `https://chinatsushita--oecd-tax-carf-crs-validator.apify.actor/mcp` | `https://mcp.apify.com/?actors=chinatsushita/oecd-tax-carf-crs-validator` | [Store](https://apify.com/chinatsushita/oecd-tax-carf-crs-validator) · **$0.020** / XML (`4` tools) |
+| [**HL7 C-CDA R2.1 Parser, USCDI v3/v4 & HIPAA Safe Harbor**](./servers/hl7-ccda-hipaa-deid-mcp/README.md) | `io.github.CHInatsuShita/hl7-ccda-hipaa-deid-mcp` | `https://chinatsushita--hl7-ccda-hipaa-deid-mcp.apify.actor/mcp` | `https://mcp.apify.com/?actors=chinatsushita/hl7-ccda-hipaa-deid-mcp` | [Store](https://apify.com/chinatsushita/hl7-ccda-hipaa-deid-mcp) · **$0.015** / C-CDA (`4` tools) |
 
-> **All 3 Servers via One Apify OAuth URL:**
-> `https://mcp.apify.com/?actors=chinatsushita/pdf-signature-tamper-verifier,chinatsushita/vex-sbom-cra-triage,chinatsushita/iso8583-emv-pci-decoder`
+> **All 5 Servers via One Apify OAuth URL:**
+> `https://mcp.apify.com/?actors=chinatsushita/pdf-signature-tamper-verifier,chinatsushita/vex-sbom-cra-triage,chinatsushita/iso8583-emv-pci-decoder,chinatsushita/oecd-tax-carf-crs-validator,chinatsushita/hl7-ccda-hipaa-deid-mcp`
 
 ---
 
@@ -48,13 +50,21 @@ claude mcp add --transport http vex-sbom-cra-triage \
 claude mcp add --transport http iso8583-emv-pci-decoder \
   https://chinatsushita--iso8583-emv-pci-decoder.apify.actor/mcp \
   --header "Authorization: Bearer $APIFY_TOKEN"
+
+claude mcp add --transport http oecd-tax-carf-crs-validator \
+  https://chinatsushita--oecd-tax-carf-crs-validator.apify.actor/mcp \
+  --header "Authorization: Bearer $APIFY_TOKEN"
+
+claude mcp add --transport http hl7-ccda-hipaa-deid-mcp \
+  https://chinatsushita--hl7-ccda-hipaa-deid-mcp.apify.actor/mcp \
+  --header "Authorization: Bearer $APIFY_TOKEN"
 ```
 
-**Option B — Hosted Apify MCP Server (Zero-Token OAuth 2.0 browser login for all 3 servers):**
+**Option B — Hosted Apify MCP Server (Zero-Token OAuth 2.0 browser login for all 5 servers):**
 
 ```bash
 claude mcp add --transport http apify-compliance \
-  "https://mcp.apify.com/?actors=chinatsushita/pdf-signature-tamper-verifier,chinatsushita/vex-sbom-cra-triage,chinatsushita/iso8583-emv-pci-decoder"
+  "https://mcp.apify.com/?actors=chinatsushita/pdf-signature-tamper-verifier,chinatsushita/vex-sbom-cra-triage,chinatsushita/iso8583-emv-pci-decoder,chinatsushita/oecd-tax-carf-crs-validator,chinatsushita/hl7-ccda-hipaa-deid-mcp"
 # Run /mcp inside Claude Code to sign in to Apify via OAuth
 ```
 
@@ -80,12 +90,24 @@ claude mcp add --transport http apify-compliance \
       "headers": {
         "Authorization": "Bearer ${env:APIFY_TOKEN}"
       }
+    },
+    "oecd-tax-carf-crs-validator": {
+      "url": "https://chinatsushita--oecd-tax-carf-crs-validator.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:APIFY_TOKEN}"
+      }
+    },
+    "hl7-ccda-hipaa-deid-mcp": {
+      "url": "https://chinatsushita--hl7-ccda-hipaa-deid-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:APIFY_TOKEN}"
+      }
     }
   }
 }
 ```
 
-*(Prefer OAuth in Cursor? Replace the entries above with `"apify-compliance": { "url": "https://mcp.apify.com/?actors=chinatsushita/pdf-signature-tamper-verifier,chinatsushita/vex-sbom-cra-triage,chinatsushita/iso8583-emv-pci-decoder" }`.)*
+*(Prefer OAuth in Cursor? Replace the entries above with `"apify-compliance": { "url": "https://mcp.apify.com/?actors=chinatsushita/pdf-signature-tamper-verifier,chinatsushita/vex-sbom-cra-triage,chinatsushita/iso8583-emv-pci-decoder,chinatsushita/oecd-tax-carf-crs-validator,chinatsushita/hl7-ccda-hipaa-deid-mcp" }`.)*
 
 ### 3. VS Code / GitHub Copilot (`.vscode/mcp.json` or portable `.mcp.json`)
 
@@ -122,6 +144,20 @@ This repository ships a ready-to-use portable [`.mcp.json`](./.mcp.json) at the 
       "headers": {
         "Authorization": "Bearer ${input:apify_token}"
       }
+    },
+    "oecd-tax-carf-crs-validator": {
+      "type": "http",
+      "url": "https://chinatsushita--oecd-tax-carf-crs-validator.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:apify_token}"
+      }
+    },
+    "hl7-ccda-hipaa-deid-mcp": {
+      "type": "http",
+      "url": "https://chinatsushita--hl7-ccda-hipaa-deid-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:apify_token}"
+      }
     }
   }
 }
@@ -151,6 +187,18 @@ Open Cascade's MCP menu -> **Open MCP config file** (`~/.codeium/windsurf/mcp_co
       "headers": {
         "Authorization": "Bearer ${env:APIFY_TOKEN}"
       }
+    },
+    "oecd-tax-carf-crs-validator": {
+      "serverUrl": "https://chinatsushita--oecd-tax-carf-crs-validator.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:APIFY_TOKEN}"
+      }
+    },
+    "hl7-ccda-hipaa-deid-mcp": {
+      "serverUrl": "https://chinatsushita--hl7-ccda-hipaa-deid-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:APIFY_TOKEN}"
+      }
     }
   }
 }
@@ -159,19 +207,19 @@ Open Cascade's MCP menu -> **Open MCP config file** (`~/.codeium/windsurf/mcp_co
 ### 5. Claude.ai & Claude Desktop (Custom Connectors — Zero-Token OAuth)
 
 1. Open **Settings -> Customize -> Connectors -> Add custom connector**.
-2. Paste: `https://mcp.apify.com/?actors=chinatsushita/pdf-signature-tamper-verifier,chinatsushita/vex-sbom-cra-triage,chinatsushita/iso8583-emv-pci-decoder`
+2. Paste: `https://mcp.apify.com/?actors=chinatsushita/pdf-signature-tamper-verifier,chinatsushita/vex-sbom-cra-triage,chinatsushita/iso8583-emv-pci-decoder,chinatsushita/oecd-tax-carf-crs-validator,chinatsushita/hl7-ccda-hipaa-deid-mcp`
 3. Complete the one-click **Apify OAuth** sign-in in your browser.
 
 ### 6. n8n AI Agents (`MCP Client Tool` Node)
 
 1. Attach an **MCP Client Tool** node to your n8n **AI Agent** node.
-2. Set **Transport** to **HTTP Streamable** and **Endpoint URL** to any of the 3 Standby `/mcp` URLs above.
+2. Set **Transport** to **HTTP Streamable** and **Endpoint URL** to any of the 5 Standby `/mcp` URLs above.
 3. Set **Authentication** to **Bearer Auth** and paste your Apify API token.
 4. For deterministic batch/webhook workflows (without an LLM loop), you can also use the native **Apify** n8n node (`Run Actor & Get Dataset Items`).
 
 ---
 
-## Tool Catalog (12 Deterministic Tools)
+## Tool Catalog (20 Deterministic Tools)
 
 ### 1. PDF Signature, Tamper Forensics & PDF/A Auditor (`pdf-signature-tamper-verifier`)
 
@@ -239,6 +287,48 @@ Deterministic SBOM-to-VEX reconciliation with live **OSV.dev** (official FIRST *
 
 ---
 
+### 4. OECD CARF, CRS, FATCA, CbCR & DAC7 Tax XML Validator (`oecd-tax-carf-crs-validator`)
+
+100% offline deterministic XSD + OECD/IRS/EU business-rule XML preflight validator with two-stage XXE rejection (`defusedxml` + locked-down `lxml`) and safe-by-default TIN/GIIN/AccountNumber PII masking.
+
+| Tool | What It Does | Core Inputs |
+| :--- | :--- | :--- |
+| `validate_tax_xml` | Validates OECD CARF 1.5/EU DAC8, CRS 2.0/3.0, IRS FATCA 2.0.1, CbCR 2.0, and DAC7/DPI 1.0 XML against bundled official XSDs and business rules with XXE defense & PII masking | `xml`, `recordId?`, `schemaHint?`, `validateXsd?`, `runBusinessRules?`, `maskSensitiveIds?`, `maskNamesAndAddresses?`, `includeMaskedXml?`, `policyPreset?` |
+| `audit_carf_crs_business_rules` | Standalone OECD/IRS/EU business-rule audit (`DocTypeIndic`/`MessageTypeIndic` alignment, `DocRefId` uniqueness, `CorrDocRefId` chains, ISO 3166/4217 codes, TIN/GIIN syntax) | `xml`, `recordId?`, `schemaHint?`, `maskSensitiveIds?`, `policyPreset?` |
+| `mask_tax_xml_pii` | Format-preserving deterministic masking of TIN, GIIN, Entity IN, VAT, AccountNumber, and FinancialIdentifier values before LLM inspection | `xml`, `recordId?`, `maskNamesAndAddresses?`, `schemaHint?` |
+| `detect_tax_schema_and_summarize` | Auto-detects tax XML regime & schema version with strict XXE checks and emits a PII-safe `MessageSpec` summary | `xml`, `recordId?`, `maskSensitiveIds?`, `schemaHint?` |
+
+**6 Live 1-Click Example Tasks (synthetic tax test filings):**
+[CARF 1.5 / EU DAC8](https://apify.com/chinatsushita/oecd-tax-carf-crs-validator/examples/tax-carf-1-5-dac8-crypto-xml-preflight) ·
+[CRS 2.0 & 3.0](https://apify.com/chinatsushita/oecd-tax-carf-crs-validator/examples/tax-crs-2-0-3-0-financial-account-preflight) ·
+[IRS FATCA 2.0.1 Form 8966](https://apify.com/chinatsushita/oecd-tax-carf-crs-validator/examples/tax-irs-fatca-2-0-1-form-8966-validation) ·
+[OECD CbCR 2.0 / Pillar Two](https://apify.com/chinatsushita/oecd-tax-carf-crs-validator/examples/oecd-cbcr-2-0-pillar-two-reconciliation) ·
+[EU DAC7 / DPI 1.0](https://apify.com/chinatsushita/oecd-tax-carf-crs-validator/examples/tax-eu-dac7-dpi-1-0-platform-seller-check) ·
+[TIN/GIIN PII Masking](https://apify.com/chinatsushita/oecd-tax-carf-crs-validator/examples/tax-xml-tin-giin-pii-masking-audit)
+
+---
+
+### 5. HL7 C-CDA R2.1 Parser, USCDI v3/v4 & HIPAA Safe Harbor (`hl7-ccda-hipaa-deid-mcp`)
+
+100% offline deterministic HL7 C-CDA R2.1 clinical document parser, ONC USCDI v3/v4 completeness & code-system OID auditor, and HIPAA Safe Harbor (45 CFR § 164.514(b)(2)) 18-identifier de-identifier across structured XML nodes and narrative `<text>` blocks.
+
+| Tool | What It Does | Core Inputs |
+| :--- | :--- | :--- |
+| `parse_ccda_document` | Parses HL7 C-CDA R2.1 XML (CCD, Discharge, Progress, Referral) into structured clinical JSON by LOINC & `templateId` with safe-by-default PHI masking | `xmlPayload`, `recordId?`, `maskPhi?`, `includeUscdiAudit?`, `uscdiVersion?`, `includeSanitizedXml?`, `referenceYear?` |
+| `audit_uscdi_conformance` | Audits ONC USCDI v3 or v4 section completeness, required header/section `templateId`s, and code-system OID bindings (`LOINC`, `SNOMED-CT`, `RxNorm`, `ICD-10-CM`, `CVX`, `CPT-4`) | `xmlPayload`, `uscdiVersion?` (`"v3"` \| `"v4"`), `minScoreThreshold?`, `recordId?` |
+| `deidentify_ccda_hipaa_safeharbor` | Deterministically redacts all 18 HIPAA Safe Harbor identifier classes in structured XML and narrative `<text>` (including 17 restricted ZIP3 `-> 000` rules & Age > 89 `-> 90+`), returning sanitized XML + zero-leak certificate | `xmlPayload`, `redactProviderIdentifiers?`, `referenceYear?`, `recordId?` |
+| `extract_ccda_clinical_summary` | Extracts compact, LLM-ready, HIPAA-masked clinical summary (anonymized cohort, active problems, medications, allergies, abnormal labs, vitals, SDOH, care team) | `xmlPayload`, `maskPhi?`, `referenceYear?`, `recordId?` |
+
+**6 Live 1-Click Example Tasks (synthetic fictional test patients only):**
+[CCD Clinical Summary](https://apify.com/chinatsushita/hl7-ccda-hipaa-deid-mcp/examples/ccda-ccd-clinical-summary-extraction) ·
+[HIPAA Safe Harbor 18-ID De-ID](https://apify.com/chinatsushita/hl7-ccda-hipaa-deid-mcp/examples/ccda-hipaa-safeharbor-18-identifier-deid) ·
+[ONC USCDI v3 Audit](https://apify.com/chinatsushita/hl7-ccda-hipaa-deid-mcp/examples/ccda-onc-uscdi-v3-readiness-audit) ·
+[Discharge Summary Parse](https://apify.com/chinatsushita/hl7-ccda-hipaa-deid-mcp/examples/ccda-discharge-summary-ccda-parsing) ·
+[RxNorm Meds & Allergies](https://apify.com/chinatsushita/hl7-ccda-hipaa-deid-mcp/examples/ccda-medication-allergy-safety-extraction) ·
+[Age >89 & Restricted ZIP3](https://apify.com/chinatsushita/hl7-ccda-hipaa-deid-mcp/examples/ccda-hipaa-age-over-89-restricted-zip3-check)
+
+---
+
 ## Transparent Pay-Per-Event (PPE) Pricing
 
 All usage is metered strictly per successful operation on Apify with **$5/month free credits** on Free plans, **$0 idle charges**, **$0 charges on demo or invalid inputs**, and automatic Apify plan tier discounts:
@@ -252,7 +342,13 @@ All usage is metered strictly per successful operation on Apify with **$5/month 
 | **VEX Triage & CRA** | `vex-document-validated` *(standalone)* | **$0.005** | $0.0045 | $0.00375 |
 | **ISO 8583 & EMV** | `iso8583-message-decoded` *(primary)* | **$0.008** | $0.0072 | $0.00600 |
 | **ISO 8583 & EMV** | `emv-tlv-decoded` / `pci-sanitization-audit` | **$0.005** | $0.0045 | $0.00375 |
-| **All 3 (Batch Runs)** | `apify-actor-start` *(once per Standard Actor run)* | **$0.00005** | $0.00005 | $0.00005 |
+| **OECD Tax XML** | `tax-xml-validated` *(primary)* | **$0.020** | $0.0180 | $0.01500 |
+| **OECD Tax XML** | `tax-business-rules-audited` | **$0.010** | $0.0090 | $0.00750 |
+| **OECD Tax XML** | `tax-pii-masked` | **$0.005** | $0.0045 | $0.00375 |
+| **HL7 C-CDA HIPAA** | `ccda-document-parsed` *(primary)* | **$0.015** | $0.0135 | $0.01125 |
+| **HL7 C-CDA HIPAA** | `hipaa-safeharbor-deidentified` | **$0.010** | $0.0090 | $0.00750 |
+| **HL7 C-CDA HIPAA** | `uscdi-conformance-audited` | **$0.008** | $0.0072 | $0.00600 |
+| **All 5 (Batch Runs)** | `apify-actor-start` *(once per Standard Actor run)* | **$0.00005** | $0.00005 | $0.00005 |
 
 ---
 
@@ -260,8 +356,8 @@ All usage is metered strictly per successful operation on Apify with **$5/month 
 
 - **Zero Data Retention:** Every server runs inside an isolated Apify `SINGLE_TENANT` container (`256–512 MB`), processes inputs strictly in memory, and discards them on exit.
 - **Strict SSRF Guardrails (SKU #1 & #2):** Remote URL inputs permit HTTPS only and re-validate DNS on every redirect hop (max 3 hops), blocking loopback, RFC 1918, cloud metadata (`169.254.169.254`), CGNAT, and reserved ranges.
-- **Offline Execution & PCI Hygiene (SKU #3):** Zero outbound network calls; PAN/Track/PIN fields are masked at decode time. Apify Cloud is not a certified PCI-DSS Cardholder Data Environment (CDE) — use synthetic/test-card fixtures or pre-tokenized payloads unless your QSA approves the boundary.
-- **Technical Signals, Not Legal Certification:** Cryptographic PDF verdicts, EU CRA Art. 14 readiness statuses, and ISO 8583 policy gates are deterministic engineering telemetry — not legal advice, eIDAS QVAL attestation, ENISA filing, or HSM cryptographic verification.
+- **100% Offline Execution & XXE / PCI / HIPAA Hygiene (SKUs #3, #4, #5):** Zero outbound network calls at runtime. XML validators enforce two-stage XXE/DTD defense (`defusedxml` + locked-down `lxml`). Payment PAN/Track/PIN, taxpayer TIN/GIIN/AccountNumber, and clinical HIPAA Safe Harbor 18 identifiers are masked safely by default. Apify Cloud is not a certified PCI-DSS CDE and does not substitute for a HIPAA BAA — submit synthetic, sandbox, or pre-tokenized/authorized payloads unless your compliance governance explicitly approves the boundary.
+- **Technical Signals, Not Legal Certification:** Cryptographic PDF verdicts, EU CRA Art. 14 readiness statuses, ISO 8583 policy gates, OECD/IRS tax XML preflight reports, and C-CDA USCDI/Safe Harbor outputs are deterministic engineering telemetry — not legal, tax, medical, or regulatory advice.
 
 ---
 
@@ -272,6 +368,8 @@ This showcase repository contains the verified Official MCP Registry (`2025-12-1
 - [`servers/pdf-signature-tamper-verifier/server.json`](./servers/pdf-signature-tamper-verifier/server.json) — Official MCP Registry manifest (`io.github.CHInatsuShita/pdf-signature-tamper-verifier`)
 - [`servers/vex-sbom-cra-triage/server.json`](./servers/vex-sbom-cra-triage/server.json) — Official MCP Registry manifest (`io.github.CHInatsuShita/vex-sbom-cra-triage`)
 - [`servers/iso8583-emv-pci-decoder/server.json`](./servers/iso8583-emv-pci-decoder/server.json) — Official MCP Registry manifest (`io.github.CHInatsuShita/iso8583-emv-pci-decoder`)
+- [`servers/oecd-tax-carf-crs-validator/server.json`](./servers/oecd-tax-carf-crs-validator/server.json) — Official MCP Registry manifest (`io.github.CHInatsuShita/oecd-tax-carf-crs-validator`)
+- [`servers/hl7-ccda-hipaa-deid-mcp/server.json`](./servers/hl7-ccda-hipaa-deid-mcp/server.json) — Official MCP Registry manifest (`io.github.CHInatsuShita/hl7-ccda-hipaa-deid-mcp`)
 - [`.mcp.json`](./.mcp.json) — Portable Streamable HTTP configuration for Claude Code, VS Code, Cursor & Grok Build
 - [`glama.json`](./glama.json) — Glama directory maintainer ownership manifest (`CHInatsuShita`)
 - [`.github/workflows/publish-mcp-registry.yml`](./.github/workflows/publish-mcp-registry.yml) — Cosign-verified `mcp-publisher` GitHub Actions OIDC publishing workflow (zero stored secrets)

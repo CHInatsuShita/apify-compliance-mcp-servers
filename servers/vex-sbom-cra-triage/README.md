@@ -101,4 +101,4 @@ claude mcp add --transport http vex-sbom-cra-triage \
 - **Strict SSRF Protection & Zero Retention:** Remote SBOM/VEX URLs require HTTPS with DNS + redirect-hop validation (max 3 hops, 20 MB cap). All payloads are processed strictly in memory and discarded on exit.
 - **Plain-Spoken Limits:** Deterministic SBOM/VEX reconciliation and policy telemetry — does not perform static/dynamic code reachability analysis (SAST/eBPF) and does not constitute legal counsel or an official ENISA/CSIRT filing.
 
-See the [root repository README](../../README.md) for all 3 compliance MCP servers and additional clients (Windsurf, n8n, batch REST API).
+See the [root repository README](../../README.md) for all live compliance MCP servers and additional clients (Windsurf, n8n, batch REST API).

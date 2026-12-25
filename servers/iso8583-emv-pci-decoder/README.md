@@ -105,4 +105,4 @@ All 7 Example Tasks use exclusively RFC/scheme-standard synthetic non-real test 
 - **Not a Certified PCI-DSS CDE:** Apify Cloud is a general-purpose cloud compute platform — submit synthetic/test-card fixtures, sandbox simulator captures, or pre-tokenized payloads unless your QSA/PCI governance explicitly approves this boundary.
 - **No HSM / Cryptographic Key Storage:** Performs deterministic ISO 8583 & EMV Book 3 wire/bit decoding; does not hold Issuer Master Keys (IMKs), verify ARQC/MAC signatures, or decrypt PIN blocks.
 
-See the [root repository README](../../README.md) for all 3 compliance MCP servers and additional clients (Windsurf, n8n, batch REST API).
+See the [root repository README](../../README.md) for all live compliance MCP servers and additional clients (Windsurf, n8n, batch REST API).

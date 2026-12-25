@@ -1,0 +1,63 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.CHInatsuShita/hl7-ccda-hipaa-deid-mcp",
+  "title": "HL7 C-CDA R2.1 Parser, USCDI v3/v4 & HIPAA Safe Harbor MCP",
+  "description": "Parse HL7 C-CDA R2.1 clinical XML, audit ONC USCDI v3/v4 & de-identify 18 HIPAA Safe Harbor IDs.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/chinatsushita/hl7-ccda-hipaa-deid-mcp",
+  "repository": {
+    "url": "https://github.com/CHInatsuShita/apify-compliance-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/hl7-ccda-hipaa-deid-mcp"
+  },
+  "icons": [
+    {
+      "src": "https://api.apify.com/v2/key-value-stores/Ic4RWxWVKnslyhHfl/records/icon.jpg",
+      "mimeType": "image/jpeg",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://chinatsushita--hl7-ccda-hipaa-deid-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token Bearer header (includes $5/month free Apify tier at https://console.apify.com/settings/integrations)",
+          "value": "Bearer {apify_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_token": {
+              "description": "Your Apify API token (apify_api_...)",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "apify_api_xxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=chinatsushita/hl7-ccda-hipaa-deid-mcp"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "apifyActor": "chinatsushita/hl7-ccda-hipaa-deid-mcp",
+      "apifyActorVersion": "0.1.1",
+      "pricingModel": "PAY_PER_EVENT",
+      "freeTierCreditsUsd": 5,
+      "tools": [
+        "parse_ccda_document",
+        "audit_uscdi_conformance",
+        "deidentify_ccda_hipaa_safeharbor",
+        "extract_ccda_clinical_summary"
+      ]
+    }
+  }
+}

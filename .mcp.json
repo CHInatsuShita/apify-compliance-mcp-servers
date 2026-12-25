@@ -20,6 +20,20 @@
       "headers": {
         "Authorization": "Bearer ${APIFY_TOKEN}"
       }
+    },
+    "oecd-tax-carf-crs-validator": {
+      "type": "http",
+      "url": "https://chinatsushita--oecd-tax-carf-crs-validator.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "hl7-ccda-hipaa-deid-mcp": {
+      "type": "http",
+      "url": "https://chinatsushita--hl7-ccda-hipaa-deid-mcp.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
     }
   }
 }

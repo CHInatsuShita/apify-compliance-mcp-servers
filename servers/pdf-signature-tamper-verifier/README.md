@@ -103,4 +103,4 @@ Test live cryptographic verdicts in your browser before connecting your agent:
 - **Zero Data Retention:** PDFs are processed strictly in memory inside your isolated single-tenant Apify container and discarded when execution finishes.
 - **Plain-Spoken Limits:** Verdicts (`VALID_INTACT`, `TAMPERED`, `QES_CANDIDATE`, `pdfAConformance.preflightPassed`) are deterministic technical forensics signals, not legal advice or a formal eIDAS QVAL / accredited veraPDF certification.
 
-See the [root repository README](../../README.md) for all 3 compliance MCP servers and additional clients (Windsurf, n8n, batch REST API).
+See the [root repository README](../../README.md) for all live compliance MCP servers and additional clients (Windsurf, n8n, batch REST API).
