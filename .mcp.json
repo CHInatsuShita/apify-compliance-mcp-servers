@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "pdf-signature-tamper-verifier": {
+      "type": "http",
+      "url": "https://chinatsushita--pdf-signature-tamper-verifier.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "vex-sbom-cra-triage": {
+      "type": "http",
+      "url": "https://chinatsushita--vex-sbom-cra-triage.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    },
+    "iso8583-emv-pci-decoder": {
+      "type": "http",
+      "url": "https://chinatsushita--iso8583-emv-pci-decoder.apify.actor/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  }
+}

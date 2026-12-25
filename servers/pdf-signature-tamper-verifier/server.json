@@ -1,0 +1,63 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.CHInatsuShita/pdf-signature-tamper-verifier",
+  "title": "PDF Digital Signature, Tamper Forensics & PDF/A Compliance MCP",
+  "description": "Verify PAdES/eIDAS PDF signatures, detect Shadow Attacks & JS threats, and audit PDF/A compliance.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/chinatsushita/pdf-signature-tamper-verifier",
+  "repository": {
+    "url": "https://github.com/CHInatsuShita/apify-compliance-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/pdf-signature-tamper-verifier"
+  },
+  "icons": [
+    {
+      "src": "https://api.apify.com/v2/key-value-stores/MqWZNTtffECldwFkY/records/icon.jpg",
+      "mimeType": "image/jpeg",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://chinatsushita--pdf-signature-tamper-verifier.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token Bearer header (includes $5/month free Apify tier at https://console.apify.com/settings/integrations)",
+          "value": "Bearer {apify_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_token": {
+              "description": "Your Apify API token (apify_api_...)",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "apify_api_xxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=chinatsushita/pdf-signature-tamper-verifier"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "apifyActor": "chinatsushita/pdf-signature-tamper-verifier",
+      "apifyActorVersion": "0.1.3",
+      "pricingModel": "PAY_PER_EVENT",
+      "freeTierCreditsUsd": 5,
+      "tools": [
+        "verify_pdf_signatures",
+        "inspect_pdf_security_and_threats",
+        "audit_pdfa_conformance",
+        "evaluate_document_policy"
+      ]
+    }
+  }
+}

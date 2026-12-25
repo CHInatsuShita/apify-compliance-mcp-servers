@@ -1,0 +1,63 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.CHInatsuShita/iso8583-emv-pci-decoder",
+  "title": "ISO 8583 & EMV Field 55 BER-TLV Decoder + PCI-DSS Masking MCP",
+  "description": "Decode ISO 8583 & EMV Field 55 BER-TLV (TVR, AIP, ARQC) with PCI-DSS safe-by-default PAN masking.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/chinatsushita/iso8583-emv-pci-decoder",
+  "repository": {
+    "url": "https://github.com/CHInatsuShita/apify-compliance-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/iso8583-emv-pci-decoder"
+  },
+  "icons": [
+    {
+      "src": "https://api.apify.com/v2/key-value-stores/k5VbCRJeChaQaw6kZ/records/icon.jpg",
+      "mimeType": "image/jpeg",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://chinatsushita--iso8583-emv-pci-decoder.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token Bearer header (includes $5/month free Apify tier at https://console.apify.com/settings/integrations)",
+          "value": "Bearer {apify_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_token": {
+              "description": "Your Apify API token (apify_api_...)",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "apify_api_xxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=chinatsushita/iso8583-emv-pci-decoder"
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "apifyActor": "chinatsushita/iso8583-emv-pci-decoder",
+      "apifyActorVersion": "0.1.3",
+      "pricingModel": "PAY_PER_EVENT",
+      "freeTierCreditsUsd": 5,
+      "tools": [
+        "decode_iso8583_message",
+        "decode_emv_field55_tlv",
+        "sanitize_payment_payload_pci",
+        "validate_iso8583_compliance"
+      ]
+    }
+  }
+}

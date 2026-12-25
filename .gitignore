@@ -1,0 +1,7 @@
+.DS_Store
+*.log
+.env
+.env.*
+mcp-publisher
+*.tar.gz
+*.sigstore.json

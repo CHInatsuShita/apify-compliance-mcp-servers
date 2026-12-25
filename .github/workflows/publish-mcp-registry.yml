@@ -1,0 +1,97 @@
+name: Publish to Official MCP Registry
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      skip_existing:
+        description: "Pass --skip-existing so already-published identical versions succeed"
+        type: boolean
+        default: true
+
+jobs:
+  publish:
+    name: Validate & Publish 3 Compliance MCP Servers (OIDC)
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # Required for GitHub Actions OIDC namespace proof (io.github.CHInatsuShita/*)
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.42
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install Cosign for release verification
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher (${{ env.MCP_PUBLISHER_VERSION }})
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+
+          tar xzf "$archive" mcp-publisher
+          chmod +x ./mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+          ./mcp-publisher --version
+
+      - name: Validate all 3 server.json manifests
+        run: |
+          set -euo pipefail
+          for manifest in \
+            servers/pdf-signature-tamper-verifier/server.json \
+            servers/vex-sbom-cra-triage/server.json \
+            servers/iso8583-emv-pci-decoder/server.json; do
+            echo "==> Validating $manifest"
+            ./mcp-publisher validate "$manifest"
+          done
+
+      - name: Authenticate to Official MCP Registry via GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish all 3 MCP servers to Official MCP Registry
+        env:
+          SKIP_EXISTING: ${{ github.event_name != 'workflow_dispatch' || inputs.skip_existing }}
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS=()
+          if [ "$SKIP_EXISTING" = "true" ]; then
+            EXTRA_ARGS+=(--skip-existing)
+          fi
+
+          for manifest in \
+            servers/pdf-signature-tamper-verifier/server.json \
+            servers/vex-sbom-cra-triage/server.json \
+            servers/iso8583-emv-pci-decoder/server.json; do
+            echo "==> Publishing $manifest"
+            ./mcp-publisher publish "${EXTRA_ARGS[@]}" "$manifest"
+          done
+
+      - name: Verify live entries in Official MCP Registry API
+        run: |
+          set -euo pipefail
+          for name in \
+            "io.github.CHInatsuShita/pdf-signature-tamper-verifier" \
+            "io.github.CHInatsuShita/vex-sbom-cra-triage" \
+            "io.github.CHInatsuShita/iso8583-emv-pci-decoder"; do
+            encoded="$(python3 -c 'import urllib.parse, sys; print(urllib.parse.quote(sys.argv[1], safe=""))' "$name")"
+            echo "==> Checking $name"
+            curl --fail --silent --show-error \
+              "https://registry.modelcontextprotocol.io/v0.1/servers/${encoded}/versions/latest" \
+              | jq '{name: .server.name, version: .server.version, status: ._meta."io.modelcontextprotocol.registry/official".status}'
+          done
