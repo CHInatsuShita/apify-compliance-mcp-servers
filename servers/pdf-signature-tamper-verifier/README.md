@@ -1,5 +1,7 @@
 # PDF Digital Signature, Tamper Forensics & PDF/A Compliance MCP Server
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-chinatsushita-apify-compliance-mcp-servers-tree-main-servers-pdf-signature-tamper-verifier)
+
 > **Official MCP Registry ID:** `io.github.CHInatsuShita/pdf-signature-tamper-verifier`
 > **Apify Store:** [apify.com/chinatsushita/pdf-signature-tamper-verifier](https://apify.com/chinatsushita/pdf-signature-tamper-verifier)
 > **Direct Standby Endpoint (Streamable HTTP):** `https://chinatsushita--pdf-signature-tamper-verifier.apify.actor/mcp`

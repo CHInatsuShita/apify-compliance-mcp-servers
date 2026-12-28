@@ -223,6 +223,8 @@ Open Cascade's MCP menu -> **Open MCP config file** (`~/.codeium/windsurf/mcp_co
 
 ### 1. PDF Signature, Tamper Forensics & PDF/A Auditor (`pdf-signature-tamper-verifier`)
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-chinatsushita-apify-compliance-mcp-servers-tree-main-servers-pdf-signature-tamper-verifier)
+
 Cryptographic PDF forensics powered by `pyHanko`, `cryptography`, `asn1crypto`, and `pypdf`.
 
 | Tool | What It Does | Core Inputs |
@@ -244,6 +246,8 @@ Cryptographic PDF forensics powered by `pyHanko`, `cryptography`, `asn1crypto`, 
 ---
 
 ### 2. OpenVEX / CycloneDX / CSAF VEX Exploitability Triage & EU CRA Gate (`vex-sbom-cra-triage`)
+
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-chinatsushita-apify-compliance-mcp-servers-tree-main-servers-vex-sbom-cra-triage)
 
 Deterministic SBOM-to-VEX reconciliation with live **OSV.dev** (official FIRST **CVSS v3.0 / v3.1 / v4.0**), **CISA KEV**, and **FIRST EPSS** feeds (zero third-party API keys).
 

@@ -1,5 +1,7 @@
 # OpenVEX / CycloneDX / CSAF 2.0 VEX Exploitability Triage & EU CRA Gate MCP Server
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-chinatsushita-apify-compliance-mcp-servers-tree-main-servers-vex-sbom-cra-triage)
+
 > **Official MCP Registry ID:** `io.github.CHInatsuShita/vex-sbom-cra-triage`
 > **Apify Store:** [apify.com/chinatsushita/vex-sbom-cra-triage](https://apify.com/chinatsushita/vex-sbom-cra-triage)
 > **Direct Standby Endpoint (Streamable HTTP):** `https://chinatsushita--vex-sbom-cra-triage.apify.actor/mcp`
